@@ -1,0 +1,66 @@
+using System.Reflection;
+using FluentValidation;
+using Microsoft.AspNetCore.OpenApi;
+using Microsoft.EntityFrameworkCore;
+using Omedicall.Api.Features.Auth;
+using Omedicall.Api.Features.Catalog;
+using Omedicall.Api.Features.Content;
+using Omedicall.Api.Features.Notifications;
+using Omedicall.Api.Features.Patients;
+using Omedicall.Api.Features.Providers;
+using Omedicall.Api.Infrastructure;
+using Scalar.AspNetCore;
+
+namespace Omedicall.Api.Extensions;
+
+public static class ServiceExtensions
+{
+    public static WebApplicationBuilder AddApiServices(this WebApplicationBuilder builder)
+    {
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddOpenApi();
+        builder.Services.AddProblemDetails();
+        builder.Services.AddHealthChecks();
+        
+        builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly, includeInternalTypes: true);
+        
+        builder.Services.AddCors(o => o.AddPolicy("AllowAngularApp", p => p
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod()));
+
+        return builder;
+    }
+
+    public static WebApplication MapApiEndpoints(this WebApplication app)
+    {
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapOpenApi();
+            app.MapScalarApiReference();
+        }
+        
+        app.UseCors("AllowAngularApp");
+        app.UseAuthentication();
+        app.UseAuthorization();
+        app.MapHealthChecks("/health");
+        
+        // Map endpoints by feature
+        app.MapAuthEndpoints();
+        app.MapCatalogEndpoints();
+        app.MapProvidersEndpoints();
+        app.MapPatientsEndpoints();
+        app.MapContentEndpoints();
+        app.MapNotificationsEndpoints();
+
+        return app;
+    }
+
+    public static async Task InitializeOmedicallDatabaseAsync(this WebApplication app)
+    {
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<OmedicallDbContext>();
+        await db.Database.EnsureCreatedAsync();
+        await OmedicallSeeder.SeedAsync(db, scope.ServiceProvider);
+    }
+}
