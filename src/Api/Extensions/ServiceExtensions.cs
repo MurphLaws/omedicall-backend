@@ -24,10 +24,18 @@ public static class ServiceExtensions
         
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly, includeInternalTypes: true);
         
-        builder.Services.AddCors(o => o.AddPolicy("AllowAngularApp", p => p
-            .WithOrigins("http://localhost:4200")
-            .AllowAnyHeader()
-            .AllowAnyMethod()));
+        var corsOrigins = builder.Configuration["Cors:AllowedOrigins"];
+        builder.Services.AddCors(o => o.AddPolicy("AllowAngularApp", p =>
+        {
+            if (string.IsNullOrWhiteSpace(corsOrigins))
+                p.WithOrigins("http://localhost:4200");
+            else if (corsOrigins.Trim() == "*")
+                p.AllowAnyOrigin();
+            else
+                p.WithOrigins(corsOrigins.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+
+            p.AllowAnyHeader().AllowAnyMethod();
+        }));
 
         return builder;
     }

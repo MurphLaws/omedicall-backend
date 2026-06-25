@@ -8,7 +8,7 @@ namespace Omedicall.Api.Extensions;
 
 public sealed class JwtOptions
 {
-    public string Key { get; set; } = "omedicall-sandbox-super-secret-key-please-change-1234567890";
+    public string Key { get; set; } = "omedicall-dev-super-secret-key-please-change-1234567890";
     public string Issuer { get; set; } = "omedicall";
     public string Audience { get; set; } = "omedicall-clients";
     public int ExpiryMinutes { get; set; } = 120;

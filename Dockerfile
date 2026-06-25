@@ -1,18 +1,14 @@
-# Dockerfile parametrizado: construye y publica un servicio según el ARG PROJECT.
-# Ej: docker build --build-arg PROJECT=Omedicall.Identity -t omedicall-identity .
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
-ARG PROJECT
+# Build y publicación del monolito Omedicall.Api (.NET 10).
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY . .
-RUN dotnet restore "src/$PROJECT/$PROJECT.csproj"
-RUN dotnet publish "src/$PROJECT/$PROJECT.csproj" -c Release -o /app /p:UseAppHost=false
+RUN dotnet restore "src/Api/Omedicall.Api.csproj"
+RUN dotnet publish "src/Api/Omedicall.Api.csproj" -c Release -o /app /p:UseAppHost=false
 
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS final
-ARG PROJECT
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 COPY --from=build /app .
+# El runtime escucha en 8080; en plataformas con $PORT, sobrescribir ASPNETCORE_URLS por variable de entorno.
 ENV ASPNETCORE_URLS=http://+:8080
-ENV PROJECT_DLL=$PROJECT.dll
 EXPOSE 8080
-# Forma shell para expandir la variable con el nombre del DLL.
-ENTRYPOINT dotnet ${PROJECT_DLL}
+ENTRYPOINT ["dotnet", "Omedicall.Api.dll"]

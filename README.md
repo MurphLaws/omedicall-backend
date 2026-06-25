@@ -1,6 +1,6 @@
 # OMEDICALL Backend — Monolito .NET 10 VSA
 
-Sandbox de entrenamiento: API de telemedicina monolítica en **Vertical Slice Architecture** (.NET 10, Minimal APIs, EF Core 10).
+API de telemedicina monolítica en **Vertical Slice Architecture** (.NET 10, Minimal APIs, EF Core 10).
 
 ## Stack
 
@@ -29,7 +29,7 @@ src/Api/
 └── Program.cs
 ```
 
-## Endpoints (read-only Sprint 1)
+## Endpoints (read-only)
 
 ```
 POST   /api/auth/login                   Credenciales → JWT + user
@@ -47,13 +47,6 @@ GET    /api/content/articles/{slug}       Detalle artículo
 GET    /api/notifications/me       [auth] Notificaciones del usuario
 POST   /api/notifications/{id}/read [auth] Marcar notificación leída
 ```
-
-**No implementado a propósito (ejercicio Jornada 2):**
-- CU-01: Registro de paciente
-- CU-02: Registro de médico
-- CU-03: Perfil de salud del paciente
-- CU-04: Búsqueda de médicos con filtros
-- CU-07: Perfil completo del médico
 
 ## Ejecución
 
@@ -96,12 +89,8 @@ Al arrancar, `OmedicallSeeder` crea automáticamente:
 - Errores modelados con `Result<T>` y `Error` (DDD)
 - GUIDs deterministas para seed cross-servicio (ya no hay database-per-service)
 
-## CLAUDE.md
-
-Ver `/backend/CLAUDE.md` para convenciones de desarrollo en pares con Claude Code.
-
 ## Notas
 
 - **En memoria para tests**: sin Testcontainers/Docker. Usa `InMemory` si agrega tests formales.
-- **JWT no tiene refresh tokens**: para sandbox, expiración simple.
-- **Seed idempotente**: `EnsureCreated` + check `AnyAsync()`; sin migraciones (sandbox).
+- **JWT sin refresh tokens**: expiración simple.
+- **Seed idempotente**: `EnsureCreated` + check `AnyAsync()`; sin migraciones.
