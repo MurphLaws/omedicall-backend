@@ -70,5 +70,6 @@ public static class ServiceExtensions
         var db = scope.ServiceProvider.GetRequiredService<OmedicallDbContext>();
         await db.Database.EnsureCreatedAsync();
         await OmedicallSeeder.SeedAsync(db, scope.ServiceProvider);
+        await OmedicallSeeder.SeedArticlesAsync(db);
     }
 }

@@ -140,13 +140,6 @@ public static class OmedicallSeeder
         }
         await db.SaveChangesAsync();
 
-        // Articles
-        db.Articles.AddRange(new[]
-        {
-            new Article { Id = Guid.NewGuid(), Title = "Cuidados esenciales para la salud cardíaca", Slug = "cuidados-salud-cardiaca", Summary = "Guía completa.", Body = "Lorem ipsum.", FeaturedImageUrl = "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=600&q=70", Category = "Cardiología", AuthorName = "Dra. Morales", PublishedAt = DateTime.UtcNow },
-            new Article { Id = Guid.NewGuid(), Title = "Nutrición infantil", Slug = "nutricion-infantil", Summary = "Para el desarrollo.", Body = "Lorem ipsum.", FeaturedImageUrl = "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=600&q=70", Category = "Pediatría", AuthorName = "Dr. Castro", PublishedAt = DateTime.UtcNow },
-            new Article { Id = Guid.NewGuid(), Title = "Salud mental en tiempos de estrés", Slug = "salud-mental", Summary = "Bienestar emocional.", Body = "Lorem ipsum.", FeaturedImageUrl = "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=600&q=70", Category = "Psiquiatría", AuthorName = "Dr. Herrera", PublishedAt = DateTime.UtcNow },
-        });
         await db.SaveChangesAsync();
 
         // Notifications
@@ -162,6 +155,57 @@ public static class OmedicallSeeder
                 CreatedAt = DateTime.UtcNow
             });
         }
+        await db.SaveChangesAsync();
+    }
+
+    // Los artículos del blog se reconcilian en cada arranque (idempotente): así el
+    // contenido editorial se puede actualizar con un redeploy aunque la DB ya tenga datos.
+    public static async Task SeedArticlesAsync(OmedicallDbContext db)
+    {
+        var existing = await db.Articles.ToListAsync();
+        if (existing.Count > 0)
+            db.Articles.RemoveRange(existing);
+
+        var now = DateTime.UtcNow;
+        db.Articles.AddRange(new[]
+        {
+            new Article
+            {
+                Id = Guid.NewGuid(),
+                Title = "5 señales de alerta para tu salud cardíaca que no debes ignorar",
+                Slug = "senales-alerta-salud-cardiaca",
+                Summary = "La enfermedad cardiovascular es la principal causa de muerte en Colombia. Reconocer a tiempo síntomas como la fatiga inusual, la presión en el pecho o la falta de aire puede salvar vidas.",
+                Body = "Las enfermedades del corazón rara vez aparecen de un día para otro. El cuerpo suele enviar avisos meses antes de un evento grave, pero muchos pacientes los confunden con cansancio o estrés.\n\nLa primera señal es la fatiga desproporcionada: sentirse agotado tras esfuerzos que antes eran sencillos, como subir un piso de escaleras. La segunda es la disnea, esa sensación de que el aire no alcanza, especialmente al estar acostado. La tercera es la opresión o el ardor en el pecho que se irradia hacia el brazo izquierdo, la mandíbula o la espalda.\n\nA estas se suman las palpitaciones frecuentes y la hinchazón persistente en tobillos y piernas, que indica que el corazón no está bombeando con eficiencia. Ante cualquiera de estos signos, agendar una valoración cardiológica temprana marca la diferencia. Controlar la presión arterial, mantener un peso saludable y caminar 30 minutos al día siguen siendo las medidas con mayor evidencia para proteger el corazón.",
+                FeaturedImageUrl = "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=70",
+                Category = "Cardiología",
+                AuthorName = "Dra. Valentina Morales, cardióloga",
+                PublishedAt = now.AddDays(-4)
+            },
+            new Article
+            {
+                Id = Guid.NewGuid(),
+                Title = "Nutrición infantil: cómo armar el plato ideal según la edad",
+                Slug = "nutricion-infantil-plato-ideal",
+                Summary = "Entre los 2 y los 12 años se forman los hábitos alimentarios que acompañarán a tu hijo toda la vida. Una guía práctica para equilibrar energía, proteína y micronutrientes sin pelear en cada comida.",
+                Body = "La alimentación en la infancia no se trata de cantidad, sino de proporción y variedad. La regla del plato saludable es un buen punto de partida: la mitad del plato con frutas y verduras, un cuarto con proteína (huevo, pollo, pescado, leguminosas) y el cuarto restante con cereales integrales o tubérculos.\n\nEntre los 2 y 5 años, los niños regulan su apetito de forma natural y pueden comer poco un día y más al siguiente; forzarlos suele ser contraproducente. Lo importante es ofrecer opciones nutritivas y dejar que ellos decidan la cantidad. A partir de los 6 años, con el inicio escolar, aumenta el gasto energético y conviene reforzar el desayuno con proteína y fibra para sostener la concentración.\n\nReducir las bebidas azucaradas y los ultraprocesados es la intervención de mayor impacto. El agua debe ser la bebida principal, y las frutas enteras deben preferirse sobre los jugos. Comer en familia, sin pantallas, es uno de los predictores más fuertes de una alimentación saludable a largo plazo.",
+                FeaturedImageUrl = "https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=70",
+                Category = "Pediatría",
+                AuthorName = "Dr. Andrés Castro, pediatra",
+                PublishedAt = now.AddDays(-11)
+            },
+            new Article
+            {
+                Id = Guid.NewGuid(),
+                Title = "Salud mental en tiempos de estrés: herramientas que sí funcionan",
+                Slug = "salud-mental-tiempos-estres",
+                Summary = "El estrés sostenido afecta el sueño, la concentración y hasta el sistema inmune. Estas son las estrategias respaldadas por evidencia para recuperar el equilibrio y cuándo buscar ayuda profesional.",
+                Body = "El estrés es una respuesta normal y adaptativa, pero cuando se prolonga deja de ser útil y empieza a desgastar. Los primeros sistemas en resentirse son el sueño y la digestión, seguidos por la concentración y el estado de ánimo.\n\nTres herramientas tienen el mayor respaldo científico. La primera es la regulación del sueño: acostarse y levantarse a horas fijas y evitar pantallas la hora previa. La segunda es la actividad física regular, que actúa como un antidepresivo natural al modular el cortisol y liberar endorfinas. La tercera es la práctica de respiración consciente o mindfulness, que con apenas diez minutos diarios reduce la activación del sistema nervioso.\n\nHablar con alguien de confianza alivia, pero no reemplaza la ayuda profesional. Si el malestar dura más de dos semanas, interfiere con el trabajo o las relaciones, o aparecen pensamientos de hacerse daño, es momento de consultar a un especialista. Pedir ayuda no es un signo de debilidad, sino de cuidado propio.",
+                FeaturedImageUrl = "https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=70",
+                Category = "Psiquiatría",
+                AuthorName = "Dr. Felipe Herrera, psiquiatra",
+                PublishedAt = now.AddDays(-19)
+            },
+        });
         await db.SaveChangesAsync();
     }
 
