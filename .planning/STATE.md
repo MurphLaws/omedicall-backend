@@ -4,11 +4,11 @@ milestone: v1.0
 milestone_name: milestone
 current_phase: 1 (Fundación)
 status: unknown
-last_updated: "2026-06-26T13:57:08.157Z"
+last_updated: "2026-06-26T14:20:16.610Z"
 progress:
   total_phases: 6
   completed_phases: 0
-  total_plans: 0
+  total_plans: 4
   completed_plans: 0
   percent: 0
 ---
