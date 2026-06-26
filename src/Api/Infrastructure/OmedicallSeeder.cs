@@ -39,7 +39,8 @@ public static class OmedicallSeeder
             Email = u.Email,
             FullName = u.FullName,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword("Demo1234!"),
-            IsActive = true
+            IsActive = true,
+            EmailVerified = true
         }).ToList();
 
         db.Users.AddRange(userObjs);
