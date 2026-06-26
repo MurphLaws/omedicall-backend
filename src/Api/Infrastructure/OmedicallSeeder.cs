@@ -11,11 +11,20 @@ public static class OmedicallSeeder
         if (await db.Users.AnyAsync())
             return;
 
-        // Roles
+        // Roles (idempotent — don't duplicate on re-run)
         var roles = new[] { "admin", "doctor", "patient" };
-        var roleObjs = roles.Select(name => new Role { Id = Guid.NewGuid(), Name = name }).ToList();
-        db.Roles.AddRange(roleObjs);
-        await db.SaveChangesAsync();
+        var existingRoles = await db.Roles.ToListAsync();
+        var roleObjs = roles
+            .Where(name => !existingRoles.Any(r => r.Name == name))
+            .Select(name => new Role { Id = Guid.NewGuid(), Name = name })
+            .ToList();
+        if (roleObjs.Count > 0)
+        {
+            db.Roles.AddRange(roleObjs);
+            await db.SaveChangesAsync();
+        }
+        // Get all roles (newly created + existing)
+        var allRoles = await db.Roles.ToListAsync();
 
         // Users
         var users = new[]
@@ -46,12 +55,15 @@ public static class OmedicallSeeder
         db.Users.AddRange(userObjs);
         await db.SaveChangesAsync();
 
-        // Assign roles
+        // Assign roles (idempotent — only add if not already assigned)
         foreach (var user in users)
         {
             var userObj = userObjs.FirstOrDefault(u => u.Email == user.Email)!;
-            var roleObj = roleObjs.FirstOrDefault(r => r.Name == user.Role)!;
-            db.UserRoles.Add(new UserRole { UserId = userObj.Id, RoleId = roleObj.Id });
+            var roleObj = allRoles.FirstOrDefault(r => r.Name == user.Role)!;
+            if (!await db.UserRoles.AnyAsync(ur => ur.UserId == userObj.Id && ur.RoleId == roleObj.Id))
+            {
+                db.UserRoles.Add(new UserRole { UserId = userObj.Id, RoleId = roleObj.Id });
+            }
         }
         await db.SaveChangesAsync();
 
