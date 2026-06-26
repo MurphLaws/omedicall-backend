@@ -41,11 +41,11 @@
 7. Patient, Doctor, Admin roles seeded in database; User entity has Roles relationship
 8. LoginHandler rejects unverified accounts with 403 Forbidden; verified users proceed normally
 
-**Plans:** 4 plans
-- [x] 01-01-PLAN.md — Migrate from EnsureCreated to EF Core Migrations (baseline migration)
-- [x] 01-02-PLAN.md — Email verification tokens (entity, service, endpoint) and 24h TTL
-- [x] 01-03-PLAN.md — Email verified gate on login (403 Forbidden for unverified), seeder sets demo users verified
-- [x] 01-04-PLAN.md — Password reset flow (request + reset endpoints, 15min TTL, anti-enumeration)
+**Plans:** 4 plans (100% complete)
+- [x] 01-01-PLAN.md — Migrate from EnsureCreated to EF Core Migrations (baseline migration) **COMPLETE**
+- [x] 01-02-PLAN.md — Email verification tokens (entity, service, endpoint) and 24h TTL **COMPLETE**
+- [x] 01-03-PLAN.md — Email verified gate on login (403 Forbidden for unverified), seeder sets demo users verified **COMPLETE**
+- [x] 01-04-PLAN.md — Password reset flow (request + reset endpoints, 15min TTL, anti-enumeration) **COMPLETE**
 
 ---
 
