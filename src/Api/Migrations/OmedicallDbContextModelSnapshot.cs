@@ -147,6 +147,45 @@ namespace Omedicall.Api.Migrations
                     b.ToTable("doctor_specialties", (string)null);
                 });
 
+            modelBuilder.Entity("Omedicall.Api.Domain.EmailVerificationToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<int>("Type")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Token")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("email_verification_tokens", (string)null);
+                });
+
             modelBuilder.Entity("Omedicall.Api.Domain.Location", b =>
                 {
                     b.Property<Guid>("Id")
@@ -389,6 +428,17 @@ namespace Omedicall.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("DoctorProfile");
+                });
+
+            modelBuilder.Entity("Omedicall.Api.Domain.EmailVerificationToken", b =>
+                {
+                    b.HasOne("Omedicall.Api.Domain.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Omedicall.Api.Domain.RefreshToken", b =>
