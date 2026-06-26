@@ -9,6 +9,7 @@ using Omedicall.Api.Features.Notifications;
 using Omedicall.Api.Features.Patients;
 using Omedicall.Api.Features.Providers;
 using Omedicall.Api.Infrastructure;
+using Omedicall.Api.Services;
 using Scalar.AspNetCore;
 
 namespace Omedicall.Api.Extensions;
@@ -23,7 +24,10 @@ public static class ServiceExtensions
         builder.Services.AddHealthChecks();
         
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly, includeInternalTypes: true);
-        
+
+        // Email sending service (log-only in sandbox; swappable to SendGrid/SMTP in production)
+        builder.Services.AddScoped<IEmailSender, LogEmailSender>();
+
         var corsOrigins = builder.Configuration["Cors:AllowedOrigins"];
         builder.Services.AddCors(o => o.AddPolicy("AllowAngularApp", p =>
         {
