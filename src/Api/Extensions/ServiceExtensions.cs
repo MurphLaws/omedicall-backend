@@ -59,6 +59,7 @@ public static class ServiceExtensions
         
         // Map endpoints by feature
         app.MapAuthEndpoints();
+        app.MapAccountVerificationEndpoints();
         app.MapCatalogEndpoints();
         app.MapProvidersEndpoints();
         app.MapPatientsEndpoints();
