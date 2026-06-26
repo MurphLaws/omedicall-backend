@@ -9,6 +9,7 @@ public sealed class OmedicallDbContext(DbContextOptions<OmedicallDbContext> opti
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<EmailVerificationToken> EmailVerificationTokens => Set<EmailVerificationToken>();
     
     public DbSet<Specialty> Specialties => Set<Specialty>();
     public DbSet<Location> Locations => Set<Location>();
@@ -53,6 +54,15 @@ public sealed class OmedicallDbContext(DbContextOptions<OmedicallDbContext> opti
             e.ToTable("refresh_tokens");
             e.HasIndex(rt => rt.Token);
             e.HasOne(rt => rt.User).WithMany().HasForeignKey(rt => rt.UserId);
+        });
+
+        b.Entity<EmailVerificationToken>(e =>
+        {
+            e.ToTable("email_verification_tokens");
+            e.HasIndex(evt => evt.Token).IsUnique();
+            e.HasIndex(evt => evt.UserId);
+            e.HasOne(evt => evt.User).WithMany().HasForeignKey(evt => evt.UserId);
+            e.Property(evt => evt.Token).HasMaxLength(256);
         });
 
         // Catalog

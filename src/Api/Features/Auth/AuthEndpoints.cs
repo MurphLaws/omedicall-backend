@@ -18,7 +18,9 @@ public static class AuthEndpoints
                 var (success, response, error) = await handler.HandleAsync(request);
                 return success && response is not null
                     ? Results.Ok(response)
-                    : Results.Unauthorized();
+                    : error == "Cuenta no verificada."
+                        ? Results.StatusCode(403)  // 403 Forbidden: email not verified
+                        : Results.Unauthorized();  // 401 Unauthorized: bad credentials
             })
             .WithName("Login")
             .WithTags("Auth")
