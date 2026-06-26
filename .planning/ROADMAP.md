@@ -185,7 +185,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fundación | 4/4 | Planned | Yes |
+| 1. Fundación | 3/4 | Executing | 01-01, 01-02, 01-03 done; 01-04 pending |
 | 2. Registro de Paciente | 0/1 | Not started | - |
 | 3. Registro y Aprobación de Médico | 0/1 | Not started | - |
 | 4. Perfil de Salud del Paciente | 0/1 | Not started | - |

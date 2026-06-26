@@ -9,8 +9,8 @@ progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 4
-  completed_plans: 2
-  percent: 50
+  completed_plans: 3
+  percent: 75
 ---
 
 # OmedicAll Sprint 1 — Project State
@@ -44,10 +44,10 @@ Plan: 1 of 4 (COMPLETE)
 |--------|-------|
 | **Roadmap** | Created; 6 vertical phases, 25/25 requirements mapped, Phase 1 → Phases 2-6 (no cross-dependencies) |
 | **Phase** | 1 of 6 (Fundación — foundation for all teams) |
-| **Phase Status** | Plan 01-02 executed (email verification infrastructure) |
-| **Plans** | 2 of 4 complete; 2 of 4 pending |
-| **Progress** | 50% (2 of 4 plans in Phase 1 complete) |
-| **Completed Plans** | 01-01: EF Core Migration Baseline (FND-01); 01-02: Email Verification Infrastructure (AUTH-03) |
+| **Phase Status** | Plan 01-03 executed (email verification gate + idempotent role seeding) |
+| **Plans** | 3 of 4 complete; 1 of 4 pending |
+| **Progress** | 75% (3 of 4 plans in Phase 1 complete) |
+| **Completed Plans** | 01-01: EF Core Migration Baseline (FND-01); 01-02: Email Verification Infrastructure (AUTH-03); 01-03: Login Gate + Role Seeding (AUTH-04, FND-01) |
 | **Team Structure** | 1 team on Phase 1 (worked example); 5 parallel teams on Phases 2-6 after Phase 1 completes |
 
 **Next Steps:**
